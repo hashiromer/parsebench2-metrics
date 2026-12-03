@@ -96,9 +96,11 @@ beyond added pipelines is a full re-run, and the leaderboard check at its end de
 | `FULL_RERUN` | anything else: a new scorer or ground truth, an existing pipeline's outputs, a provider renamed, leaderboard values moved | "Full re-run" below: re-score and rebuild every pipeline |
 | `NEEDS_REVIEW` | what a re-run can't settle: a pipeline removed upstream, new CSV columns, a different results or ground-truth repo | stop and ask the owner |
 
-A pipeline whose `results_revision` is not a commit (`refs/pr/<n>`: an open, unmerged PR on the results repo, so its
-outputs can still change) is **held back**: left out of the verdict and of `pipelines.json` until upstream pins a
-commit. Tencent Hy4 Flash was held back this way on 2026-11-25.
+Upstream keeps `results_revision: refs/pr/<n>` after the results PR is merged. When that PR is merged and the
+pipeline's files at its merge commit (the results repo's `main` commit titled "… (#<n>)") are identical to the PR
+head, `detect_changes.py` pins the pipeline to the merge commit (owner's decision, 2026-12-03). A pipeline on an open
+PR, or one whose merged files differ from the PR head, is **held back**: left out of the verdict and of
+`pipelines.json`. Tencent Hy4 Flash was held back this way from 2026-11-25 to 2026-12-03.
 
 ## 1. Find out what changed (read-only)
 

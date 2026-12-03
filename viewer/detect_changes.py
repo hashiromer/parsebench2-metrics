@@ -20,8 +20,9 @@ The verdict at the end picks one of two paths (README.md):
                 values): re-score every pipeline and rebuild; the leaderboard check at the end decides
   NEEDS_REVIEW  what a re-run can't settle: a pipeline removed upstream, new CSV columns, other repos
 
-A pipeline whose results_revision is not a commit (refs/pr/<n>: an open, unmerged PR on the results repo, so its
-outputs can still change) is held back: left out of everything above and listed as held back. New pipelines the
+A pipeline pinned to refs/pr/<n> whose PR is merged, with the same files at the merge commit as at the PR head, is
+pinned to the merge commit (upstream keeps such pins after merging). Any other results_revision that is not a commit
+(an open PR, whose outputs can still change) is held back: left out of everything above and listed as held back. New pipelines the
 scorer commit doesn't register yet are noted (they need register_pipelines.patch).
 
 --write-pipelines rewrites ../pipelines.json for the verdict: new pipelines added, providers as upstream names them,
@@ -104,6 +105,36 @@ def main():
     up = {r["pipeline"]: r for r in y["rows"]}
     have = {r["pipeline"]: r for r in pl.to_dict("records")}
     is_sha = lambda v: len(str(v)) == 40 and all(c in "0123456789abcdef" for c in str(v))
+    # Upstream keeps refs/pr/<n> pins after the PR is merged. A merged PR whose files for the pipeline are identical
+    # at its merge commit (the results repo's main commit titled "... (#<n>)") is pinned to that commit instead.
+    rep["resolved_prs"] = {}
+    main_commits = None
+    for p, r in sorted(up.items()):
+        rev = str(r["results_revision"])
+        if not rev.startswith("refs/pr/"):
+            continue
+        n = int(rev.rsplit("/", 1)[1])
+        if api.get_discussion_details(RESULTS, n, repo_type="dataset").status != "merged":
+            continue
+        if main_commits is None:
+            main_commits = api.list_repo_commits(RESULTS, repo_type="dataset")
+        merge = next((c.commit_id for c in main_commits if c.title.rstrip().endswith(f"(#{n})")), None)
+        if merge is None:
+            note(f"{p}: PR #{n} is merged but no results commit is titled '(#{n})'; held back")
+            continue
+        def files(at):
+            return {f.path: f.blob_id for f in api.list_repo_tree(RESULTS, repo_type="dataset", revision=at,
+                                                                path_in_repo=f"results/{p}", recursive=True)
+                    if f.path.endswith(".jsonl")}
+        head = api.dataset_info(RESULTS, revision=rev).sha
+        if files(head) != files(merge):
+            note(f"{p}: PR #{n} is merged as {merge[:7]}, but its files there differ from the PR head; held back")
+            continue
+        r["results_revision"] = merge
+        rep["resolved_prs"][p] = {"pr": rev, "pr_head": head, "merge_commit": merge}
+    if rep["resolved_prs"]:
+        note(f"merged results PRs pinned to their merge commit (files identical to the PR head): "
+             f"{ {p: v['pr'] + ' -> ' + v['merge_commit'][:7] for p, v in rep['resolved_prs'].items()} }")
     rep["held_back"] = {p: up[p]["results_revision"] for p in up if not is_sha(up[p]["results_revision"])}
     for p, rev in sorted(rep["held_back"].items()):
         kind = "an open (unmerged) PR on the results repo" if str(rev).startswith("refs/pr/") else "not a commit"
