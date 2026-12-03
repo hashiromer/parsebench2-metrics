@@ -2,5 +2,6 @@ Registrations of pipelines published after the scorer commit, copied from ParseB
 
 Rebased onto the scorer d6209da (ParseBench 2 leaderboard re-score, 2026-11-24): upstream now registers
 gemini_4_neon_thinking_low_parse_with_layout_file, liteparse_ocria_nano and ocria_1 itself, identically to the
-copies this patch held, so they were dropped. Add a registration here only for a pipeline the scorer commit lacks,
-copied from upstream's parse.py.
+copies this patch held, so they were dropped. Checked again on the scorer c9106aa (2.2.4, leaderboard
+re-score of 2026-12-02): every pipeline is registered upstream, so this patch stays empty. Add a registration here only
+for a pipeline the scorer commit lacks, copied from upstream's parse.py.
