@@ -242,6 +242,7 @@ the unrounded mean differs from the published Overall: finalize fills them in. T
 
 ```bash
 python changeset.py <out> <dataset commit> work/changeset.json --local <base>       # seconds; without --local, minutes
+hf repos branch create Hashir621/parsebench2-viewer <branch> --revision <dataset commit> --repo-type dataset  # upload.py needs it
 python upload.py <out> work/changeset.json <branch> <dataset commit> "<message>"      # one commit
 python verify_upload.py <branch> <out> <dataset commit>                              # every file, by hash; parent
 python sync_main.py <branch tip> <main head> "Sync main to <branch> @ <tip>" <out> <base>
@@ -388,3 +389,13 @@ These rules were reverse-engineered from the published data; the verify scripts 
   moved into `site_check/`. Local work data deleted except `work/seed` (44 GB freed). Proof of the full re-run path: `full_rerun.sh` (with `FORCE=1`) on the live dataset
   `797e049` with the deliverables of run 45504854002 rebuilt all 61 pipelines in 7 passes (25 min), validated, and,
   after `finalize.py`, matched the live dataset in every one of its 13,574 files (`changeset.py --local`: 0 changed).
+- **2026-12-03**, full re-score of all 61 parsers after upstream's re-score ([run-llama/ParseBench#331](https://github.com/run-llama/ParseBench/pull/331),
+  merged 2026-12-02): scorer `c9106aa` (2.2.4), ground truth `1eb046b` (v2.11), leaderboard `8a61d6a`; Hy4 Flash still
+  held back (upstream still pins `refs/pr/21`, although that PR was merged as `486ae68`). Events patch rebased (applied
+  cleanly; registration patch still empty). Scored on GitHub Actions (run 47205381759), 0 off the leaderboard; the
+  control matched a local re-score on every page. Built in 7 passes, ALL PASS. Dataset `93f2663` on branch
+  `rescore-2026-12-03` (504 twice, landed, 8 min); `main` synced at `9ee2ac5` (504, landed); 13,567 files changed,
+  every file on both verified by hash. The first upload failed with 404: `upload.py` needs the branch to exist (step 2
+  now creates it). A stale `vite preview` from an earlier check held port 4173, so the new one started on 4174: check
+  the port in its log. The explorer's ground-truth panel now shows a Forms page's printed text (v2.11's
+  `metadata.printed_text`, used by the 2.2.4 forms scoring).
