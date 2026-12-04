@@ -401,3 +401,14 @@ These rules were reverse-engineered from the published data; the verify scripts 
   now creates it). A stale `vite preview` from an earlier check held port 4173, so the new one started on 4174: check
   the port in its log. The explorer's ground-truth panel now shows a Forms page's printed text (v2.11's
   `metadata.printed_text`, used by the 2.2.4 forms scoring).
+- **2026-12-04**, 61 → 65 parsers (leaderboard `20f5bfd`, results `7c39849`; scorer and ground truth unchanged): Hy4
+  Flash (its `refs/pr/21` pin now resolves to the merge commit `486ae68`), Granite Docling V2 2B and 500M, and
+  PaddleOCR-VL 1.8; registration patch now carries those three from upstream. Scored on GitHub Actions (run
+  47225748936); the score check failed on 4 rows. The 3 new rows on parsebench.ai still carry their submitted scores
+  (upstream's verification workflow has had `startup_failure` since 2026-12-03, so they were never re-scored); ours
+  are their published outputs scored with `c9106aa`, Overall 1.0–1.6 above the site, mostly Forms and Layout.
+  LlamaParse (Cost Effective) matches on every dimension, but the site's Overall is a rounding slip (86.63 vs the
+  mean of rounded dimensions, 86.62). The owner chose to publish anyway as a one-off; the dataset README lists
+  the 4 rows and the explorer shows a hover note on each (`ScoreNote.tsx`; remove an entry once upstream's row
+  matches). Built in 7 passes, ALL PASS. Dataset `1042f42` on branch `update-65-parsers`, 13,578 files verified;
+  `main` synced at `c2fce99` (504, landed), 13,578 files verified. Explorer `f8b8a1c`; production page check 36 pages, 0 problems.
