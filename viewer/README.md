@@ -81,7 +81,7 @@ at about 6 GB of memory (passes of 10 pipelines), and the 2026-11-24/25 runs lef
 least that much disk free.
 
 Each update's `finalize.py` settings are kept in git: [`finalize_cfg.example.json`](finalize_cfg.example.json) is
-the 2026-11-24 full re-run's. Copy it, then update every field (see "Finish", step 1).
+the 2026-12-10 full re-run's. Copy it, then update every field (see "Finish", step 1).
 
 ## Two paths
 
@@ -226,7 +226,7 @@ Then "Finish" below, with `work/<update>/stage0` as the base and the validated t
 ### 1. Manifest, validation report, README
 
 Write a `work/<update>/finalize_cfg.json`: copy [`finalize_cfg.example.json`](finalize_cfg.example.json) (the
-2026-11-24 full re-run's) and update every field: the four revisions, `old_count` (parsers before this update),
+2026-12-10 full re-run's) and update every field: the four revisions, `old_count` (parsers before this update),
 `metrics_build_note`, `control`, `replace_proof`, `deviation_replace` / `deviations_add` (changes to the manifest's
 "deviations_from_build_spec"), and `readme_replace`, `[old, new]` pairs of the dataset README's text (each old text
 must be in the current README; take it from the live dataset, not from the example). Then run:
@@ -412,3 +412,13 @@ These rules were reverse-engineered from the published data; the verify scripts 
   the 4 rows and the explorer shows a hover note on each (`ScoreNote.tsx`; remove an entry once upstream's row
   matches). Built in 7 passes, ALL PASS. Dataset `1042f42` on branch `update-65-parsers`, 13,578 files verified;
   `main` synced at `c2fce99` (504, landed), 13,578 files verified. Explorer `f8b8a1c`; production page check 36 pages, 0 problems.
+- **2026-12-10**, full re-score, 65 → 67 parsers: ground truth `66b3830` (v2.12, layout text-region boxes redrawn on
+  the ink), scorer `0725051`, leaderboard `c343c2e` ([run-llama/ParseBench#357](https://github.com/run-llama/ParseBench/pull/357)),
+  results `923c14a`. Added Muse Ember 1.1 (high, low); Granite Docling V2 2B / 500M and PaddleOCR-VL 1.8 republished
+  their outputs. Registration patch emptied (upstream registers all of them); events patch applied unchanged. Scored on
+  GitHub Actions (run 48635739171, 67 scored, 0 off the leaderboard); the control matched a local re-score on every
+  page. Built in 7 passes, ALL PASS; the four accepted differences of 2026-12-04 are gone (upstream re-scored those
+  rows), so the explorer's `ScoreNote.tsx` sets are empty. Dataset `c9818ff` on branch `rescore-2026-12-10` (504
+  twice, landed, 9 min); `main` synced at `92ae24d` (504, landed); 13,580 files verified on both. The dataset README's
+  "no output" table (52 rows, Hy4 Flash had been missing since 2026-12-04) and open-weight cost count (26) were
+  corrected by hand. Explorer `1aa84a9`.
