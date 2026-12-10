@@ -1,51 +1,6 @@
 Registrations of pipelines published after the scorer commit, copied from ParseBench (no diff = none needed).
 
-On the scorer c9106aa (2.2.4, leaderboard re-score of 2026-12-02), for the pipelines added upstream on 2026-12-03:
-granite_docling_v2_2b and granite_docling_v2_500m (ParseBench b8765b9) and paddleocr_vl_1_8_pipeline (34df07e),
-copied from upstream's parse.py; their other parse.py change (pymupdf_markdown) is left out, no leaderboard row uses
-it. Drop a registration once the scorer commit has it ("Pipeline already registered" at run time).
-
-diff --git a/src/parse_bench/inference/pipelines/parse.py b/src/parse_bench/inference/pipelines/parse.py
-index 8043c63..540026a 100644
---- a/src/parse_bench/inference/pipelines/parse.py
-+++ b/src/parse_bench/inference/pipelines/parse.py
-@@ -363,6 +363,20 @@ def register_parse_pipelines(register_fn) -> None:  # type: ignore[no-untyped-de
-         )
-     )
- 
-+    # Granite Docling V2 checkpoints served behind the same /predict contract as docling_parse.
-+    for granite_pipeline_name in ("granite_docling_v2_2b", "granite_docling_v2_500m"):
-+        register_fn(
-+            PipelineSpec(
-+                pipeline_name=granite_pipeline_name,
-+                provider_name="docling_parse",
-+                product_type=ProductType.PARSE,
-+                config={
-+                    "endpoint_url": "",  # Set via environment or override
-+                    "timeout": 1200,
-+                },
-+            )
-+        )
-+
-     # =========================================================================
-     # Docling Serve
-     # =========================================================================
-@@ -804,6 +818,18 @@ def register_parse_pipelines(register_fn) -> None:  # type: ignore[no-untyped-de
-         )
-     )
- 
-+    # PaddleOCR-VL 1.8 (0.9B) full pipeline (layout detection + per-region routing)
-+    register_fn(
-+        PipelineSpec(
-+            pipeline_name="paddleocr_vl_1_8_pipeline",
-+            provider_name="paddleocr",
-+            product_type=ProductType.PARSE,
-+            config={
-+                "api_format": "simple",
-+            },
-+        )
-+    )
-+
-     # =========================================================================
-     # Falcon-OCR (TII, 300M early-fusion VLM with built-in layout-aware OCR)
-     # =========================================================================
+Rebased onto the scorer 0725051 (ParseBench, Muse Ember 1.1 added, 2026-12-10): upstream now registers
+granite_docling_v2_2b, granite_docling_v2_500m and paddleocr_vl_1_8_pipeline itself, and also registers the two new
+muse_ember_1_1_* pipelines, so the copies this patch held were dropped. Add a registration here only for a pipeline
+the scorer commit lacks, copied from upstream's parse.py.

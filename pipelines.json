@@ -60,8 +60,10 @@
   {"provider": "GPT-6.2 sol (low)", "pipeline": "openai_gpt_6_2_sol_reasoning_low_parse_with_layout_file", "results_revision": "bd15837631e5f28642a83615fe382e27699f1701"},
   {"provider": "GPT-6.2 sol (medium)", "pipeline": "openai_gpt_6_2_sol_reasoning_med_parse_with_layout_file", "results_revision": "75320d70d67cbc778bdd9b5dd497729b0e4f729d"},
   {"provider": "LiteParse + OCRia-nano-1", "pipeline": "liteparse_ocria_nano", "results_revision": "e7cd5e1b785f617409416af564ceafeb2f43776d"},
-  {"provider": "Granite Docling V2 2B", "pipeline": "granite_docling_v2_2b", "results_revision": "e278d1b8900595dbc65f37aa69ef266c9b821be0"},
-  {"provider": "Granite Docling V2 500M", "pipeline": "granite_docling_v2_500m", "results_revision": "b784a2be25239f9235ea6990396ba6ae9006a4b1"},
+  {"provider": "Granite Docling V2 2B", "pipeline": "granite_docling_v2_2b", "results_revision": "22b0b68844fcaefd7e4b2fe5406693be157ee86c"},
+  {"provider": "Granite Docling V2 500M", "pipeline": "granite_docling_v2_500m", "results_revision": "7d678ec75d777fc845d257f73c9df2d7016c7884"},
   {"provider": "Tencent Hy4 Flash (high)", "pipeline": "hy4_flash_parse_with_layout", "results_revision": "486ae686c5d554632129354117518805ff37d72b"},
-  {"provider": "PaddleOCR-VL 1.8", "pipeline": "paddleocr_vl_1_8_pipeline", "results_revision": "e5ebf26c9332b9c78ab9d41285706702d8e5291e"}
+  {"provider": "PaddleOCR-VL 1.8", "pipeline": "paddleocr_vl_1_8_pipeline", "results_revision": "923c14a06e91b2d64a36e017c8e002ac65de0a07"},
+  {"provider": "Muse Ember 1.1 (high)", "pipeline": "muse_ember_1_1_reasoning_high_parse_with_layout_file", "results_revision": "3499fb9446c5e8fb4ccb0d42c47ccea2eace9ed6"},
+  {"provider": "Muse Ember 1.1 (low)", "pipeline": "muse_ember_1_1_reasoning_low_parse_with_layout_file", "results_revision": "170dd9c20a05a425ba588460c9fb8b0ed5ca49c4"}
 ]
