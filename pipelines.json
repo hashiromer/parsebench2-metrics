@@ -1,8 +1,8 @@
 [
   {"provider": "LlamaParse (Agentic Plus)", "pipeline": "llamaparse_agentic_plus", "results_revision": "7c39849a013e9cd752b65ab7351265a68a6e2346"},
-  {"provider": "LlamaParse (Agentic)", "pipeline": "llamaparse_agentic", "results_revision": "7c39849a013e9cd752b65ab7351265a68a6e2346"},
+  {"provider": "LlamaParse (Agentic)", "pipeline": "llamaparse_agentic", "results_revision": "fb5788ede3fcaaab28c2b2a5363d4bed5059cf07"},
   {"provider": "Claude Opus 5.5", "pipeline": "anthropic_opus_5_5_parse_with_layout", "results_revision": "21ecc920c6969f69353d4be51d27a4346979f645"},
-  {"provider": "LlamaParse (Cost Effective)", "pipeline": "llamaparse_cost_effective", "results_revision": "7c39849a013e9cd752b65ab7351265a68a6e2346"},
+  {"provider": "LlamaParse (Cost Effective)", "pipeline": "llamaparse_cost_effective", "results_revision": "fb5788ede3fcaaab28c2b2a5363d4bed5059cf07"},
   {"provider": "Gemini 4 argon (low)", "pipeline": "gemini_4_argon_thinking_low_parse_with_layout_file", "results_revision": "21ecc920c6969f69353d4be51d27a4346979f645"},
   {"provider": "Reducto", "pipeline": "reducto_agentic", "results_revision": "7c39849a013e9cd752b65ab7351265a68a6e2346"},
   {"provider": "Extend (Parse 2)", "pipeline": "extend_parse_2", "results_revision": "21ecc920c6969f69353d4be51d27a4346979f645"},
@@ -65,5 +65,7 @@
   {"provider": "Tencent Hy4 Flash (high)", "pipeline": "hy4_flash_parse_with_layout", "results_revision": "486ae686c5d554632129354117518805ff37d72b"},
   {"provider": "PaddleOCR-VL 1.8", "pipeline": "paddleocr_vl_1_8_pipeline", "results_revision": "923c14a06e91b2d64a36e017c8e002ac65de0a07"},
   {"provider": "Muse Ember 1.1 (high)", "pipeline": "muse_ember_1_1_reasoning_high_parse_with_layout_file", "results_revision": "3499fb9446c5e8fb4ccb0d42c47ccea2eace9ed6"},
-  {"provider": "Muse Ember 1.1 (low)", "pipeline": "muse_ember_1_1_reasoning_low_parse_with_layout_file", "results_revision": "170dd9c20a05a425ba588460c9fb8b0ed5ca49c4"}
+  {"provider": "Muse Ember 1.1 (low)", "pipeline": "muse_ember_1_1_reasoning_low_parse_with_layout_file", "results_revision": "170dd9c20a05a425ba588460c9fb8b0ed5ca49c4"},
+  {"provider": "Google Cloud Document AI (layout)", "pipeline": "google_docai_layout", "results_revision": "9eb2ff6624d5f6a58712f3e2ec258ac72b2884c7"},
+  {"provider": "AWS Textract", "pipeline": "textract", "results_revision": "a372f32fdff6423108b56b66381399977771de11"}
 ]

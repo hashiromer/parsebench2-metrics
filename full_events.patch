@@ -45,10 +45,10 @@ index 14c00b4..76ab67c 100644
                  }
                  for e in self.events[:max_examples]
 diff --git a/src/parse_bench/evaluation/metrics/parse/forms_v2.py b/src/parse_bench/evaluation/metrics/parse/forms_v2.py
-index ea16f24..1cdc735 100644
+index d0c4698..4624d5c 100644
 --- a/src/parse_bench/evaluation/metrics/parse/forms_v2.py
 +++ b/src/parse_bench/evaluation/metrics/parse/forms_v2.py
-@@ -3944,7 +3944,7 @@ class FormsResult:
+@@ -4119,7 +4119,7 @@ class FormsResult:
                  c[e.cls] += 1
          return c
  
@@ -57,7 +57,7 @@ index ea16f24..1cdc735 100644
          from parse_bench.evaluation.metric_policy import atom_inputs
  
          kinds: dict[str, int] = {}
-@@ -3966,9 +3966,9 @@ class FormsResult:
+@@ -4141,9 +4141,9 @@ class FormsResult:
                  {
                      "kind": e.kind,
                      "severity": e.cls,

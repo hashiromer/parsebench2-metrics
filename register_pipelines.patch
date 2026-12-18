@@ -1,6 +1,6 @@
 Registrations of pipelines published after the scorer commit, copied from ParseBench (no diff = none needed).
 
-Rebased onto the scorer 0725051 (ParseBench, Muse Ember 1.1 added, 2026-12-10): upstream now registers
-granite_docling_v2_2b, granite_docling_v2_500m and paddleocr_vl_1_8_pipeline itself, and also registers the two new
-muse_ember_1_1_* pipelines, so the copies this patch held were dropped. Add a registration here only for a pipeline
-the scorer commit lacks, copied from upstream's parse.py.
+Rebased onto the scorer bb8faf3 (ParseBench 2.3.0, Textract and Document AI added, 2026-12-18): upstream registers
+google_docai_layout itself. textract has no PipelineSpec upstream (only the aws_textract* pipelines of the same
+provider); its layout is resolved by the Textract adapter's matcher, as upstream scores it, so there is nothing to
+copy. Add a registration here only for a pipeline the scorer commit lacks, copied from upstream's parse.py.
