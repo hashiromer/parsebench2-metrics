@@ -30,13 +30,22 @@ def load_deliverable(path: str) -> list[dict]:
 
 
 def load_raw(results_dir: str) -> dict[tuple[str, str], dict]:
-    """(subset, example_id) -> raw record."""
+    """(subset, example_id) -> raw record.
+
+    raw_output is cut down to the RAW_NUMERIC keys, the only part of it anything here reads: some providers put
+    whole page images in it (Google Document AI, AWS Textract: ~8 MB a page, 4-6 GB a pipeline), which ran a build
+    pass out of memory on 2026-12-18.
+    """
+    keep = set(RAW_NUMERIC.values())
     out = {}
     for f in sorted(glob.glob(os.path.join(results_dir, "*.jsonl"))):
         subset = os.path.basename(f)[: -len(".jsonl")]
         with open(f, encoding="utf-8") as fh:
             for line in fh:
                 r = json.loads(line)
+                ro = r.get("raw_output")
+                if isinstance(ro, dict):
+                    r["raw_output"] = {k: v for k, v in ro.items() if k in keep}
                 out[(subset, r["request"]["example_id"])] = r
     return out
 
@@ -77,6 +86,12 @@ def score_rows(pipeline: str, lines: list[dict], raw: dict, columns: list[str]) 
         for m in ln["metrics"]:
             if m["metric_name"] in row:
                 row[m["metric_name"]] = m["value"]
+        # A layout page with no output gets no metric from the scorer (other subsets get 0), but the published Layout
+        # score counts it as 0 (Google Document AI, 3 pages, 2026-12-18). Score it 0 so the page index adds up to it
+        # (owner's decision, 2026-12-19).
+        if (rec is None and ln["subset"] == "layout" and not ln["metrics"]
+                and "layout_grounding_pass_rate" in row and row["layout_grounding_pass_rate"] is None):
+            row["layout_grounding_pass_rate"] = 0.0
         for name in EVENT_METRICS:
             m = _metric(ln, name)
             if m is None:
