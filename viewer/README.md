@@ -446,4 +446,5 @@ These rules were reverse-engineered from the published data; the verify scripts 
   too, so the page index adds up (`rows.score_rows`). Built in 7 passes, ALL PASS. Dataset `4dfc233` on branch
   `rescore-2026-12-18` (504 twice, landed, 9 min); `main` synced at `823bf24` (504, landed; first refused over the
   Hub's `.gitattributes`, see Pitfalls); 13,582 files verified on both. README: no-output table 66 rows, cost note
-  (Document AI reports no cost), `page_units` list completed (`ocria_1`, `paddleocr_vl_1_8_pipeline` were missing).
+  (Document AI reports no cost), `page_units` list completed (`ocria_1`, `paddleocr_vl_1_8_pipeline` were missing). Explorer `5745747`
+  (AWS and Google logos and rules from parsebench.ai); page check 46 pages, 0 problems locally and on production.
