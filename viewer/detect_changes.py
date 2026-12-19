@@ -181,9 +181,13 @@ def main():
             rep["results_changed"][p] = {"from": old, "to": new, "files": diff}
     # a new pipeline the scorer commit doesn't register falls back to a heuristic layout adapter (README, A2)
     scorer_parse = github_file(y.get("scored_with") or pb_sha, "src/parse_bench/inference/pipelines/parse.py")
-    rep["unregistered_at_scorer"] = sorted(p for p in rep["added"] if f'"{p}"' not in scorer_parse)
+    # A name found only as provider_name="..." is not a pipeline (textract, 2026-12-18: only aws_textract* are); a
+    # loose '"<name>"' match is kept because some names are built in code (lightonocr3_*, granite_*).
+    rep["unregistered_at_scorer"] = sorted(p for p in rep["added"]
+                                           if scorer_parse.count(f'"{p}"') == scorer_parse.count(f'provider_name="{p}"'))
     if rep["unregistered_at_scorer"]:
-        note(f"not registered at the scorer commit (copy ParseBench's registration into register_pipelines.patch): "
+        note(f"not registered at the scorer commit (copy ParseBench's registration into register_pipelines.patch; if "
+             f"upstream has none either, there is nothing to copy: it is scored as upstream scores it): "
              f"{rep['unregistered_at_scorer']}")
     rep["added_files"] = {p: sorted(k.split("/")[-1] for k in T[up[p]["results_revision"]]
                                     if k.startswith(f"results/{p}/")) for p in rep["added"]}

@@ -1,66 +1,65 @@
 {
- "results_revision": "923c14a06e91b2d64a36e017c8e002ac65de0a07",
- "leaderboard_revision": "c343c2e2cddd4226c9093053a9070a44cdc213ca",
- "scorer_revision": "0725051c78b078a533d6c9c1382e70900185ec7e",
- "groundtruth_revision": "66b3830444683607d68ac247b4b0295e101dcc4c",
- "old_count": 65,
- "metrics_build_note": "Every pipeline was re-scored on 2026-12-10 with scorer 0725051 and ground truth 66b3830 (v2.12) (full_events.patch only; register_pipelines.patch is empty since upstream registers every pipeline) by the Build metrics workflow of hashiromer/parsebench2-metrics at 33d644f, run 48635739171.",
+ "results_revision": "fb5788ede3fcaaab28c2b2a5363d4bed5059cf07",
+ "leaderboard_revision": "09780b9130c55c89f9973491929803cdf09fee96",
+ "scorer_revision": "bb8faf32c64c30c755e381d60d5f3648316af0e6",
+ "groundtruth_revision": "861fc05269f23628d3089921c0274d719491f233",
+ "old_count": 67,
+ "metrics_build_note": "Every pipeline was re-scored on 2026-12-18/19 with scorer bb8faf3 (ParseBench 2.3.0) and ground truth 861fc05 (v2.14) (full_events.patch only; register_pipelines.patch is empty since upstream registers every pipeline it has a spec for) by the Build metrics workflow of hashiromer/parsebench2-metrics at f3913db, run 50409263387; textract, which ran the hosted runner out of memory twice, was scored with viewer/score_local.sh on the maintainer's machine with the same scorer, patches and ground truth.",
  "control": {
   "pipeline": "qwen3_5_4b_vllm_layout",
   "result": "re-scored with the same scorer and ground truth on GitHub Actions and on a second machine: all 4,317 pages identical"
  },
- "replace_proof": "full_rerun.sh rebuilt every pipeline with --replace (65) or --add (2) in 7 passes; validate.py passed every check (checks.json). The --replace path was proved to reproduce the dataset unchanged on 2026-11-25 (797e049, 0 of 13,574 files changed).",
+ "replace_proof": "full_rerun.sh rebuilt every pipeline with --replace (67) or --add (2) in 7 passes; validate.py passed every check (checks.json). The --replace path was proved to reproduce the dataset unchanged on 2026-11-25 (797e049, 0 of 13,574 files changed).",
  "deviation_replace": {
-  "45 score rows have no published output (": "52 score rows have no published output (the spec expected 5, counted from the top-15 parsers only).",
-  "Parser outputs are pinned per pipeline (": "Parser outputs are pinned per pipeline (pipelines.results_revision); the dataset-level results revision is the newest of those pins, 923c14a. Upstream's leaderboard names refs/pr/21 (Tencent Hy4 Flash) and refs/pr/27 (LlamaParse and Reducto re-runs of 2026-12-02/03); both pull requests are merged, and the pipelines are pinned to the merge commits 486ae68 and 7c39849, whose files are identical to the pull requests' heads.",
-  "Slot scores are correctly rounded means ": "Slot scores are correctly rounded means (math.fsum / n); every pipeline's were recomputed in the 2026-12-10 re-score. Dimension and overall scores are the scorer's own next_score.",
-  "Four leaderboard rows differ from these ": "Muse Ember 1.1 (high and low) have no entry in index/prompts.json, which was extracted at ParseBench 1908f9a, before they were registered; site.json marks them has_prompt false. Every leaderboard row matches these scores (the four accepted differences of 2026-12-04 are resolved upstream)."
+  "52 score rows have no published output (": "66 score rows have no published output (the spec expected 5, counted from the top-15 parsers only).",
+  "Parser outputs are pinned per pipeline (": "Parser outputs are pinned per pipeline (pipelines.results_revision); the dataset-level results revision is the newest of those pins, fb5788e. Upstream's leaderboard names refs/pr/21 (Tencent Hy4 Flash) and refs/pr/27 (LlamaParse Agentic Plus and Reducto re-runs of 2026-12-02/03); both pull requests are merged, and the pipelines are pinned to the merge commits 486ae68 and 7c39849, whose files are identical to the pull requests' heads.",
+  "Slot scores are correctly rounded means ": "Slot scores are correctly rounded means (math.fsum / n); every pipeline's were recomputed in the 2026-12-18 re-score. Dimension and overall scores are the scorer's own next_score.",
+  "Muse Ember 1.1 (high and low) have no en": "Muse Ember 1.1 (high and low) have no entry in index/prompts.json, which was extracted at ParseBench 1908f9a, before they were registered; site.json marks them has_prompt false. Every leaderboard row matches these scores."
  },
- "deviations_add": [],
+ "deviations_add": [
+  "The 3 layout pages with no output from google_docai_layout get no metric from the scorer (pages of other subsets with no output get 0); the published Layout score counts them as 0, so layout_grounding_pass_rate is set to 0 for them, and the page index adds up to the score (owner's decision, 2026-12-19).",
+  "textract has no PipelineSpec at the scorer commit (upstream registers only aws_textract*); its layout is resolved by the Textract adapter's matcher, as upstream scores it, and every dimension matches the leaderboard."
+ ],
  "readme_replace": [
   [
-   "run on every parser's published outputs by\n[hashiromer/parsebench2-metrics](https://github.com/hashiromer/parsebench2-metrics) on 2026-12-03 and 2026-12-04, after the\nleaderboard was re-scored upstream on 2026-12-02 and updated on 2026-12-03.",
-   "run on every parser's published outputs by\n[hashiromer/parsebench2-metrics](https://github.com/hashiromer/parsebench2-metrics) on 2026-12-10, after the\nleaderboard was re-scored upstream with ground truth v2.12."
+   "on 2026-12-10, after the\nleaderboard was re-scored upstream with ground truth v2.12.",
+   "on 2026-12-18, after the\nleaderboard was re-scored upstream with ParseBench 2.3.0 and ground truth v2.14."
   ],
   [
-   "tree/7c39849a013e9cd752b65ab7351265a68a6e2346) | `7c39849a013e9cd752b65ab7351265a68a6e2346` |",
-   "tree/923c14a06e91b2d64a36e017c8e002ac65de0a07) | `923c14a06e91b2d64a36e017c8e002ac65de0a07` |"
+   "tree/923c14a06e91b2d64a36e017c8e002ac65de0a07) | `923c14a06e91b2d64a36e017c8e002ac65de0a07` |",
+   "tree/fb5788ede3fcaaab28c2b2a5363d4bed5059cf07) | `fb5788ede3fcaaab28c2b2a5363d4bed5059cf07` |"
   ],
   [
-   "tree/1eb046be709727ed0bbd6f8e0f343049123aec60) | `1eb046be709727ed0bbd6f8e0f343049123aec60` |",
-   "tree/66b3830444683607d68ac247b4b0295e101dcc4c) | `66b3830444683607d68ac247b4b0295e101dcc4c` |"
+   "tree/66b3830444683607d68ac247b4b0295e101dcc4c) | `66b3830444683607d68ac247b4b0295e101dcc4c` |",
+   "tree/861fc05269f23628d3089921c0274d719491f233) | `861fc05269f23628d3089921c0274d719491f233` |"
   ],
   [
-   "tree/c9106aa76ddde61fe5ff436cf03850f8172366ea) | `c9106aa76ddde61fe5ff436cf03850f8172366ea` |",
-   "tree/0725051c78b078a533d6c9c1382e70900185ec7e) | `0725051c78b078a533d6c9c1382e70900185ec7e` |"
+   "tree/0725051c78b078a533d6c9c1382e70900185ec7e) | `0725051c78b078a533d6c9c1382e70900185ec7e` |",
+   "tree/bb8faf32c64c30c755e381d60d5f3648316af0e6) | `bb8faf32c64c30c755e381d60d5f3648316af0e6` |"
   ],
   [
-   "blob/20f5bfdb1adcead4599095bed03683104b6fe276/leaderboard-v2.csv) | `20f5bfdb1adcead4599095bed03683104b6fe276` |",
-   "blob/c343c2e2cddd4226c9093053a9070a44cdc213ca/leaderboard-v2.csv) | `c343c2e2cddd4226c9093053a9070a44cdc213ca` |"
+   "blob/c343c2e2cddd4226c9093053a9070a44cdc213ca/leaderboard-v2.csv) | `c343c2e2cddd4226c9093053a9070a44cdc213ca` |",
+   "blob/09780b9130c55c89f9973491929803cdf09fee96/leaderboard-v2.csv) | `09780b9130c55c89f9973491929803cdf09fee96` |"
   ],
   [
-   "leaderboard (`leaderboard-v2.csv` at the commit above) on every dimension, to its two decimals, except for the\nfour rows described below. That leaderboard",
-   "leaderboard (`leaderboard-v2.csv` at the commit above) on every dimension, to its two decimals. That leaderboard"
+   "ones, so for 5 parsers it differs from the published Overall by 0.005–0.007 points (the mean of the rounded dimensions\nmatches every row).\nThis follows upstream's re-score ([run-llama/ParseBench#357](https://github.com/run-llama/ParseBench/pull/357)): ground\ntruth v2.12 (`66b3830`, layout text-region boxes redrawn on the ink) and scorer `0725051`, with Muse Ember 1.1 (high\nand low) added and the republished outputs of Granite Docling V2 2B and 500M and PaddleOCR-VL 1.8. The leaderboard\nstill points the LlamaParse and Reducto rows and Tencent Hy4 Flash at pull requests of the results repo (`refs/pr/27`,\n`refs/pr/21`); both are merged, and their merge commits (`7c39849`, `486ae68`), with identical files, are used here.\n",
+   "ones, so for {overall_off_count} parsers it differs from the published Overall by {overall_off_range} points (the mean of the rounded dimensions\nmatches every row).\nThis follows upstream's re-score ([run-llama/ParseBench#389](https://github.com/run-llama/ParseBench/pull/389)): ground\ntruth v2.14 (`861fc05`) and scorer `bb8faf3` (ParseBench 2.3.0, Forms checkbox and table association fixes), with AWS\nTextract and Google Cloud Document AI (layout) added and the republished outputs of LlamaParse (Agentic) and (Cost\nEffective). The leaderboard still points LlamaParse (Agentic Plus), the Reducto rows and Tencent Hy4 Flash at pull\nrequests of the results repo (`refs/pr/27`, `refs/pr/21`); both are merged, and their merge commits (`7c39849`,\n`486ae68`), with identical files, are used here.\n"
   ],
   [
-   "ones, so for 12 parsers it differs from the published Overall by 0.005–0.007 points (the mean of the rounded dimensions\nmatches every row but the four below).\nThis follows upstream's re-score ([run-llama/ParseBench#331](https://github.com/run-llama/ParseBench/pull/331)): ground\ntruth v2.11 (`1eb046b`) and scorer `c9106aa` (ParseBench 2.2.4), with the rows upstream added or updated on 2026-12-03:\nthe LlamaParse and Reducto re-runs, Tencent Hy4 Flash, Granite Docling V2 2B and 500M, and PaddleOCR-VL 1.8. The\nleaderboard points the first two at pull requests of the results repo (`refs/pr/27`, `refs/pr/21`); both are merged,\nand their merge commits (`7c39849`, `486ae68`), with identical files, are used here.\n\nFour rows differ from the published leaderboard. Granite Docling V2 2B, Granite Docling V2 500M and PaddleOCR-VL 1.8\nwere added upstream with submitted scores that were never re-scored from their published outputs (the leaderboard's\nverification workflow failed to start that day). Here they are scored like every other parser, which gives 1.0–1.6\npoints more Overall than published, mostly in Forms (about +5) and Layout (+1.3 to +4.4). LlamaParse (Cost\nEffective) matches on every dimension, but its published Overall (86.63) is not the mean of its rounded dimension\nscores (86.62). `validation_report.json` lists all four under `14_leaderboard.accepted_differences`.\n",
-   "ones, so for {overall_off_count} parsers it differs from the published Overall by {overall_off_range} points (the mean of the rounded dimensions\nmatches every row).\nThis follows upstream's re-score ([run-llama/ParseBench#357](https://github.com/run-llama/ParseBench/pull/357)): ground\ntruth v2.12 (`66b3830`, layout text-region boxes redrawn on the ink) and scorer `0725051`, with Muse Ember 1.1 (high\nand low) added and the republished outputs of Granite Docling V2 2B and 500M and PaddleOCR-VL 1.8. The leaderboard\nstill points the LlamaParse and Reducto rows and Tencent Hy4 Flash at pull requests of the results repo (`refs/pr/27`,\n`refs/pr/21`); both are merged, and their merge commits (`7c39849`, `486ae68`), with identical files, are used here.\n"
+   "52 (parser, page) rows have no published output: no record in the results files, so `markdown_sha256`,\nthe markdown and the timing columns are null. Their metrics are kept, scored as 0.",
+   "66 (parser, page) rows have no published output: no record in the results files, so `markdown_sha256`,\nthe markdown and the timing columns are null. Their metrics are kept, scored as 0. The scorer gives Google Cloud\nDocument AI's 3 layout pages without output no layout metric at all; they are scored 0 here too, as the published\nLayout score counts them."
   ],
   [
-   "45 (parser, page) rows have no published output",
-   "52 (parser, page) rows have no published output"
+   "| `openai_gpt_5_6_luna_reasoning_low_parse_with_layout` | 5 |",
+   "| `google_docai_layout` | 14 | `charts/investing-in-education-2025-NC0125093ENN-1_p13`, `complex_table_headers/complex_header_051`, `dense_tables/dense_table_065`, `financial_tables/tu-2026-08-13_page1`, `forms/blank__canada--03_PPTC153--p2__blank`, `insurance_filing_tables/87328e997e1c9ca2_p6`, `layout/annotated__Human-Development-Indices-and-Indicators_p43`, `layout/annotated__novartis-integrated-report-2024_p51`, `layout/text_core__msci`, `tables/BRWS-134565917_page841`, `tables/Home Depot 10-k unrestricted_page31`, `text/text_multicolumns__2col`, `text/text_multicolumns__l`, `underline/case-0289-d4879dc1889c` |\n| `openai_gpt_5_6_luna_reasoning_low_parse_with_layout` | 5 |"
   ],
   [
-   "| `openai_gpt_6_luna_reasoning_low_parse_with_layout` | 5 |",
-   "| `hy4_flash_parse_with_layout` | 5 | `dense_tables/dense_table_153`, `forms/blank__japan--01_kakutei_shinkokusho--p2__blank`, `forms/filled__japan--36_junkakutei_fuhyo--p1__typed`, `insurance_filing_tables/a6051a8405563b92_p9`, `text/text_ocr__ref` |\n| `openai_gpt_6_luna_reasoning_low_parse_with_layout` | 5 |"
+   "- Cost is null for the 26 open-weight parsers LlamaIndex ran on its own hardware; `leaderboard_cost_per_page_usd`\n  (the leaderboard's per-parser figure, converted from cents) is the fallback. Every other parser reports cost on\n  every page with output.",
+   "- Cost is null for the 26 open-weight parsers LlamaIndex ran on its own hardware, and for Google Cloud Document AI\n  (layout), whose results carry no cost; `leaderboard_cost_per_page_usd` (the leaderboard's per-parser figure,\n  converted from cents) is the fallback. Every other parser reports cost on every page with output."
   ],
   [
-   "| `muse_ember_1_0_reasoning_low_parse_with_layout_file` | 1 | `text/text_ocr__paper8col` |",
-   "| `muse_ember_1_0_reasoning_low_parse_with_layout_file` | 1 | `text/text_ocr__paper8col` |\n| `muse_ember_1_1_reasoning_high_parse_with_layout_file` | 1 | `text/text_ocr__paper8col` |\n| `muse_ember_1_1_reasoning_low_parse_with_layout_file` | 1 | `text/text_ocr__paper8col` |"
-  ],
-  [
-   "- Cost is null for the 23 open-weight parsers LlamaIndex ran on its own hardware; `leaderboard_cost_per_page_usd`\n  (the leaderboard's per-parser figure, converted from cents) is the fallback. `reducto_r1_mini` reports cost on\n  only 2,780 of its pages.",
-   "- Cost is null for the 26 open-weight parsers LlamaIndex ran on its own hardware; `leaderboard_cost_per_page_usd`\n  (the leaderboard's per-parser figure, converted from cents) is the fallback. Every other parser reports cost on\n  every page with output."
+   "`page_units` (divide by the page's `width`/`height`) for `llamaparse_agentic_plus`, `llamaparse_agentic`, `llamaparse_cost_effective`, `paddleocr_vl_1_6_pipeline`, `falconocr_pipeline`, and null for",
+   "`page_units` (divide by the page's `width`/`height`) for `llamaparse_agentic_plus`, `llamaparse_agentic`, `llamaparse_cost_effective`, `ocria_1`, `paddleocr_vl_1_6_pipeline`, `paddleocr_vl_1_8_pipeline`, `falconocr_pipeline`, and null for"
   ]
  ]
 }

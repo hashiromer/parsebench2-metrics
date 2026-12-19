@@ -81,7 +81,7 @@ at about 6 GB of memory (passes of 10 pipelines), and the 2026-11-24/25 runs lef
 least that much disk free.
 
 Each update's `finalize.py` settings are kept in git: [`finalize_cfg.example.json`](finalize_cfg.example.json) is
-the 2026-12-10 full re-run's. Copy it, then update every field (see "Finish", step 1).
+the 2026-12-18 full re-run's. Copy it, then update every field (see "Finish", step 1).
 
 ## Two paths
 
@@ -226,7 +226,7 @@ Then "Finish" below, with `work/<update>/stage0` as the base and the validated t
 ### 1. Manifest, validation report, README
 
 Write a `work/<update>/finalize_cfg.json`: copy [`finalize_cfg.example.json`](finalize_cfg.example.json) (the
-2026-12-10 full re-run's) and update every field: the four revisions, `old_count` (parsers before this update),
+2026-12-18 full re-run's) and update every field: the four revisions, `old_count` (parsers before this update),
 `metrics_build_note`, `control`, `replace_proof`, `deviation_replace` / `deviations_add` (changes to the manifest's
 "deviations_from_build_spec"), and `readme_replace`, `[old, new]` pairs of the dataset README's text (each old text
 must be in the current README; take it from the live dataset, not from the example). Then run:
@@ -325,6 +325,17 @@ Each of these cost time in an earlier update.
   search --name parsebench2-explorer`). Then `cf builds get <build uuid>` and `cf builds logs <build uuid>`. A push to
   `main` builds and deploys in about 90 s. The `cf` CLI works only with the user sign-in:
   `env -u CLOUDFLARE_API_TOKEN cf …`.
+- **Relative paths in environment variables.** `full_rerun.sh` changes into `viewer/` first, so a relative `GT_DIR`
+  or `DELIVER` points at nothing ("is not ground truth at …"). Pass absolute paths.
+- **Huge published outputs.** Some providers put page images in `raw_output` (Google Document AI 5.8 GB, AWS Textract
+  4.4 GB, against 50–500 MB for the others). `rows.load_raw` keeps only the `RAW_NUMERIC` keys of it; before that, a
+  build pass with both ran out of memory (22.8 GB). Scoring `textract` alone also killed the hosted runner twice
+  ("The hosted runner lost communication with the server"); `score_local.sh` scored it here in 36 min (9.9 GB peak).
+  Put the local deliverable in its own folder under the run's downloaded `deliver/` and pass `DELIVER`.
+- **Bundles over 10 MB become LFS on the Hub.** The Hub stores such a file in LFS and adds a rule for it to
+  `.gitattributes` on its own (4 layout-box bundles on 2026-12-18), so `verify_upload.py` reports `.gitattributes` as
+  different and `sync_main.py` refuses to upload. Copy the branch's `.gitattributes` into the out tree (new file,
+  then rename: it is a hard link) and run `sync_main.py` again.
 - **Validation that loads each bundle per pipeline takes hours.** validate.py loads each page's bundles once; keep it
   that way when adding checks.
 
@@ -422,3 +433,17 @@ These rules were reverse-engineered from the published data; the verify scripts 
   twice, landed, 9 min); `main` synced at `92ae24d` (504, landed); 13,580 files verified on both. The dataset README's
   "no output" table (52 rows, Hy4 Flash had been missing since 2026-12-04) and open-weight cost count (26) were
   corrected by hand. Explorer `1aa84a9`.
+- **2026-12-18/19**, full re-score, 67 → 69 parsers: scorer `bb8faf3` (ParseBench 2.3.0, Forms checkbox and table
+  association fixes), ground truth `861fc05` (v2.14), leaderboard `09780b9` ([run-llama/ParseBench#389](https://github.com/run-llama/ParseBench/pull/389)),
+  results `fb5788e`. Added AWS Textract and Google Cloud Document AI (layout); LlamaParse (Agentic) and (Cost Effective)
+  republished their outputs (OCRia 1.7). Events patch applied unchanged; registration patch still empty. `textract` has
+  no PipelineSpec upstream (only `aws_textract*`); its layout goes through the Textract adapter's matcher as upstream's
+  does, and it matches the leaderboard. `detect_changes.py` had missed this (the name is also a `provider_name`); it now
+  flags it. Scored on GitHub Actions (run 50409263387, 68 scored, 0 off the leaderboard); `textract` killed the runner
+  twice and was scored locally (0 off). The control matched a local re-score on every page. Document AI's raw outputs
+  ran build pass 7 out of memory: `rows.load_raw` now keeps only the numeric `raw_output` keys (pass 7: 11.6 GB). Document AI has 3 layout pages
+  with no output and no layout metric, which the published score counts as 0; the owner chose to score them 0 here
+  too, so the page index adds up (`rows.score_rows`). Built in 7 passes, ALL PASS. Dataset `4dfc233` on branch
+  `rescore-2026-12-18` (504 twice, landed, 9 min); `main` synced at `823bf24` (504, landed; first refused over the
+  Hub's `.gitattributes`, see Pitfalls); 13,582 files verified on both. README: no-output table 66 rows, cost note
+  (Document AI reports no cost), `page_units` list completed (`ocria_1`, `paddleocr_vl_1_8_pipeline` were missing).
