@@ -81,7 +81,7 @@ at about 6 GB of memory (passes of 10 pipelines), and the 2026-11-24/25 runs lef
 least that much disk free.
 
 Each update's `finalize.py` settings are kept in git: [`finalize_cfg.example.json`](finalize_cfg.example.json) is
-the 2026-12-18 full re-run's. Copy it, then update every field (see "Finish", step 1).
+the 2026-12-23 full re-run's. Copy it, then update every field (see "Finish", step 1).
 
 ## Two paths
 
@@ -226,7 +226,7 @@ Then "Finish" below, with `work/<update>/stage0` as the base and the validated t
 ### 1. Manifest, validation report, README
 
 Write a `work/<update>/finalize_cfg.json`: copy [`finalize_cfg.example.json`](finalize_cfg.example.json) (the
-2026-12-18 full re-run's) and update every field: the four revisions, `old_count` (parsers before this update),
+2026-12-23 full re-run's) and update every field: the four revisions, `old_count` (parsers before this update),
 `metrics_build_note`, `control`, `replace_proof`, `deviation_replace` / `deviations_add` (changes to the manifest's
 "deviations_from_build_spec"), and `readme_replace`, `[old, new]` pairs of the dataset README's text (each old text
 must be in the current README; take it from the live dataset, not from the example). Then run:
@@ -303,7 +303,7 @@ Each of these cost time in an earlier update.
   (`ss -ltnp | grep :4173`).
 - **`ls` on the VM is aliased to a decorated listing** (sizes, icons): never pipe it into another command. Use
   `find … -printf '%f\n'` or `command ls -1`.
-- **`/tmp` is a 12 GB in-memory drive.** Keep work dirs on the main disk (`~/match_parsebench/work`). A full re-run
+- **`/tmp` is a 12 GB in-memory drive.** Keep work dirs on the main disk (`<any folder>/work`). A full re-run
   needs about 10 GB beyond the outputs (4.5 GB) and deliverables.
 - **Hard-linked trees.** The stage trees share files with the base. Anything that writes into one must write a new
   file and rename it over the old one (finalize.py does), never write through it, or the base changes too.
@@ -336,6 +336,13 @@ Each of these cost time in an earlier update.
   `.gitattributes` on its own (4 layout-box bundles on 2026-12-18), so `verify_upload.py` reports `.gitattributes` as
   different and `sync_main.py` refuses to upload. Copy the branch's `.gitattributes` into the out tree (new file,
   then rename: it is a hard link) and run `sync_main.py` again.
+- **A wrapper script in zsh hides failures.** `$PY script.py | tail` with `PY="uv run …"` fails in zsh (no word
+  splitting) and `tail` hides the exit code. Run such scripts with `bash -c 'set -euo pipefail; …'`.
+- **Score big pipelines alone.** `textract` peaks at 9.9 GB; starting the control beside it left 3 GB free on the VM
+  (2026-12-24). Run the control after it, in its own `--work` and `--out` directories, and don't start a second
+  `score_local.sh` on the same work dir (it resets the scorer checkout).
+- **`next_score.json` holds absolute paths**, so the control's file never equals another machine's byte for byte:
+  compare the pages in `<pipeline>.jsonl.gz` and the scores, not the `*_dir` fields.
 - **Validation that loads each bundle per pipeline takes hours.** validate.py loads each page's bundles once; keep it
   that way when adding checks.
 
@@ -448,3 +455,14 @@ These rules were reverse-engineered from the published data; the verify scripts 
   Hub's `.gitattributes`, see Pitfalls); 13,582 files verified on both. README: no-output table 66 rows, cost note
   (Document AI reports no cost), `page_units` list completed (`ocria_1`, `paddleocr_vl_1_8_pipeline` were missing). Explorer `5745747`
   (AWS and Google logos and rules from parsebench.ai); page check 46 pages, 0 problems locally and on production.
+- **2026-12-23/24**, full re-score of the same 69 parsers: scorer `d1bf266` (form checkboxes kept with their questions and
+  rating columns), ground truth `03aebcb` (v2.17: table corrections and one page's form labels), leaderboard `d10cf7c`
+  ([run-llama/ParseBench#398](https://github.com/run-llama/ParseBench/pull/398)), results unchanged (`fb5788e`). Events patch
+  applied unchanged; registration patch still empty. Scored on GitHub Actions (run 51461610409, 68 parsers, 54 min, 0 off
+  the leaderboard); `textract` scored locally from the start (0 off). The control matched a local re-score on every page.
+  Built in 7 passes (pass 7: 11.6 GB), ALL PASS. Small change: 4,461 files, 0.41 GB; 55 ground-truth pages and 56
+  metric bundles differ in content (the other ground-truth bundles only in their pinned document link). Dataset
+  `b926062` on branch `rescore-2026-12-23` (52 s, no 504); `main` synced at `74e1e7c`; 13,582 files verified on both.
+  The VM had no `work/seed`: the base came from an older local clone of the dataset plus downloads, slowed to 30 min by
+  HF rate limits. Explorer `cc295b5` (posthog-js 1.467.6 shipped just before, `8058b93`); page check 50 pages, 0 problems
+  locally and on production.

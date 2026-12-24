@@ -1,65 +1,39 @@
 {
  "results_revision": "fb5788ede3fcaaab28c2b2a5363d4bed5059cf07",
- "leaderboard_revision": "09780b9130c55c89f9973491929803cdf09fee96",
- "scorer_revision": "bb8faf32c64c30c755e381d60d5f3648316af0e6",
- "groundtruth_revision": "861fc05269f23628d3089921c0274d719491f233",
- "old_count": 67,
- "metrics_build_note": "Every pipeline was re-scored on 2026-12-18/19 with scorer bb8faf3 (ParseBench 2.3.0) and ground truth 861fc05 (v2.14) (full_events.patch only; register_pipelines.patch is empty since upstream registers every pipeline it has a spec for) by the Build metrics workflow of hashiromer/parsebench2-metrics at f3913db, run 50409263387; textract, which ran the hosted runner out of memory twice, was scored with viewer/score_local.sh on the maintainer's machine with the same scorer, patches and ground truth.",
+ "leaderboard_revision": "d10cf7c2396307bba47da4c68b32554e686ff7e3",
+ "scorer_revision": "d1bf266e300951649b7a97e0597562df04668b43",
+ "groundtruth_revision": "03aebcbb37dd5676ea007cb653f5f18e3da47a5a",
+ "old_count": 69,
+ "metrics_build_note": "Every pipeline was re-scored on 2026-12-23/24 with scorer d1bf266 and ground truth 03aebcb (v2.17) (full_events.patch only; register_pipelines.patch is empty) by the Build metrics workflow of hashiromer/parsebench2-metrics at e0586ca, run 51461610409; textract, which ran the hosted runner out of memory on 2026-12-19, was scored with viewer/score_local.sh on the maintainer's machine with the same scorer, patches and ground truth.",
  "control": {
   "pipeline": "qwen3_5_4b_vllm_layout",
   "result": "re-scored with the same scorer and ground truth on GitHub Actions and on a second machine: all 4,317 pages identical"
  },
- "replace_proof": "full_rerun.sh rebuilt every pipeline with --replace (67) or --add (2) in 7 passes; validate.py passed every check (checks.json). The --replace path was proved to reproduce the dataset unchanged on 2026-11-25 (797e049, 0 of 13,574 files changed).",
+ "replace_proof": "full_rerun.sh rebuilt every pipeline with --replace (69) in 7 passes; validate.py passed every check (checks.json). The --replace path was proved to reproduce the dataset unchanged on 2026-11-25 (797e049, 0 of 13,574 files changed).",
  "deviation_replace": {
-  "52 score rows have no published output (": "66 score rows have no published output (the spec expected 5, counted from the top-15 parsers only).",
-  "Parser outputs are pinned per pipeline (": "Parser outputs are pinned per pipeline (pipelines.results_revision); the dataset-level results revision is the newest of those pins, fb5788e. Upstream's leaderboard names refs/pr/21 (Tencent Hy4 Flash) and refs/pr/27 (LlamaParse Agentic Plus and Reducto re-runs of 2026-12-02/03); both pull requests are merged, and the pipelines are pinned to the merge commits 486ae68 and 7c39849, whose files are identical to the pull requests' heads.",
-  "Slot scores are correctly rounded means ": "Slot scores are correctly rounded means (math.fsum / n); every pipeline's were recomputed in the 2026-12-18 re-score. Dimension and overall scores are the scorer's own next_score.",
-  "Muse Ember 1.1 (high and low) have no en": "Muse Ember 1.1 (high and low) have no entry in index/prompts.json, which was extracted at ParseBench 1908f9a, before they were registered; site.json marks them has_prompt false. Every leaderboard row matches these scores."
+  "Slot scores are correctly rounded means ": "Slot scores are correctly rounded means (math.fsum / n); every pipeline's were recomputed in the 2026-12-23 re-score. Dimension and overall scores are the scorer's own next_score."
  },
- "deviations_add": [
-  "The 3 layout pages with no output from google_docai_layout get no metric from the scorer (pages of other subsets with no output get 0); the published Layout score counts them as 0, so layout_grounding_pass_rate is set to 0 for them, and the page index adds up to the score (owner's decision, 2026-12-19).",
-  "textract has no PipelineSpec at the scorer commit (upstream registers only aws_textract*); its layout is resolved by the Textract adapter's matcher, as upstream scores it, and every dimension matches the leaderboard."
- ],
+ "deviations_add": [],
  "readme_replace": [
   [
-   "on 2026-12-10, after the\nleaderboard was re-scored upstream with ground truth v2.12.",
-   "on 2026-12-18, after the\nleaderboard was re-scored upstream with ParseBench 2.3.0 and ground truth v2.14."
+   "on 2026-12-18, after the\nleaderboard was re-scored upstream with ParseBench 2.3.0 and ground truth v2.14.",
+   "on 2026-12-23, after the\nleaderboard was re-scored upstream with scorer `d1bf266` and ground truth v2.17."
   ],
   [
-   "tree/923c14a06e91b2d64a36e017c8e002ac65de0a07) | `923c14a06e91b2d64a36e017c8e002ac65de0a07` |",
-   "tree/fb5788ede3fcaaab28c2b2a5363d4bed5059cf07) | `fb5788ede3fcaaab28c2b2a5363d4bed5059cf07` |"
+   "tree/861fc05269f23628d3089921c0274d719491f233) | `861fc05269f23628d3089921c0274d719491f233` |",
+   "tree/03aebcbb37dd5676ea007cb653f5f18e3da47a5a) | `03aebcbb37dd5676ea007cb653f5f18e3da47a5a` |"
   ],
   [
-   "tree/66b3830444683607d68ac247b4b0295e101dcc4c) | `66b3830444683607d68ac247b4b0295e101dcc4c` |",
-   "tree/861fc05269f23628d3089921c0274d719491f233) | `861fc05269f23628d3089921c0274d719491f233` |"
+   "tree/bb8faf32c64c30c755e381d60d5f3648316af0e6) | `bb8faf32c64c30c755e381d60d5f3648316af0e6` |",
+   "tree/d1bf266e300951649b7a97e0597562df04668b43) | `d1bf266e300951649b7a97e0597562df04668b43` |"
   ],
   [
-   "tree/0725051c78b078a533d6c9c1382e70900185ec7e) | `0725051c78b078a533d6c9c1382e70900185ec7e` |",
-   "tree/bb8faf32c64c30c755e381d60d5f3648316af0e6) | `bb8faf32c64c30c755e381d60d5f3648316af0e6` |"
+   "blob/09780b9130c55c89f9973491929803cdf09fee96/leaderboard-v2.csv) | `09780b9130c55c89f9973491929803cdf09fee96` |",
+   "blob/d10cf7c2396307bba47da4c68b32554e686ff7e3/leaderboard-v2.csv) | `d10cf7c2396307bba47da4c68b32554e686ff7e3` |"
   ],
   [
-   "blob/c343c2e2cddd4226c9093053a9070a44cdc213ca/leaderboard-v2.csv) | `c343c2e2cddd4226c9093053a9070a44cdc213ca` |",
-   "blob/09780b9130c55c89f9973491929803cdf09fee96/leaderboard-v2.csv) | `09780b9130c55c89f9973491929803cdf09fee96` |"
-  ],
-  [
-   "ones, so for 5 parsers it differs from the published Overall by 0.005–0.007 points (the mean of the rounded dimensions\nmatches every row).\nThis follows upstream's re-score ([run-llama/ParseBench#357](https://github.com/run-llama/ParseBench/pull/357)): ground\ntruth v2.12 (`66b3830`, layout text-region boxes redrawn on the ink) and scorer `0725051`, with Muse Ember 1.1 (high\nand low) added and the republished outputs of Granite Docling V2 2B and 500M and PaddleOCR-VL 1.8. The leaderboard\nstill points the LlamaParse and Reducto rows and Tencent Hy4 Flash at pull requests of the results repo (`refs/pr/27`,\n`refs/pr/21`); both are merged, and their merge commits (`7c39849`, `486ae68`), with identical files, are used here.\n",
-   "ones, so for {overall_off_count} parsers it differs from the published Overall by {overall_off_range} points (the mean of the rounded dimensions\nmatches every row).\nThis follows upstream's re-score ([run-llama/ParseBench#389](https://github.com/run-llama/ParseBench/pull/389)): ground\ntruth v2.14 (`861fc05`) and scorer `bb8faf3` (ParseBench 2.3.0, Forms checkbox and table association fixes), with AWS\nTextract and Google Cloud Document AI (layout) added and the republished outputs of LlamaParse (Agentic) and (Cost\nEffective). The leaderboard still points LlamaParse (Agentic Plus), the Reducto rows and Tencent Hy4 Flash at pull\nrequests of the results repo (`refs/pr/27`, `refs/pr/21`); both are merged, and their merge commits (`7c39849`,\n`486ae68`), with identical files, are used here.\n"
-  ],
-  [
-   "52 (parser, page) rows have no published output: no record in the results files, so `markdown_sha256`,\nthe markdown and the timing columns are null. Their metrics are kept, scored as 0.",
-   "66 (parser, page) rows have no published output: no record in the results files, so `markdown_sha256`,\nthe markdown and the timing columns are null. Their metrics are kept, scored as 0. The scorer gives Google Cloud\nDocument AI's 3 layout pages without output no layout metric at all; they are scored 0 here too, as the published\nLayout score counts them."
-  ],
-  [
-   "| `openai_gpt_5_6_luna_reasoning_low_parse_with_layout` | 5 |",
-   "| `google_docai_layout` | 14 | `charts/investing-in-education-2025-NC0125093ENN-1_p13`, `complex_table_headers/complex_header_051`, `dense_tables/dense_table_065`, `financial_tables/tu-2026-08-13_page1`, `forms/blank__canada--03_PPTC153--p2__blank`, `insurance_filing_tables/87328e997e1c9ca2_p6`, `layout/annotated__Human-Development-Indices-and-Indicators_p43`, `layout/annotated__novartis-integrated-report-2024_p51`, `layout/text_core__msci`, `tables/BRWS-134565917_page841`, `tables/Home Depot 10-k unrestricted_page31`, `text/text_multicolumns__2col`, `text/text_multicolumns__l`, `underline/case-0289-d4879dc1889c` |\n| `openai_gpt_5_6_luna_reasoning_low_parse_with_layout` | 5 |"
-  ],
-  [
-   "- Cost is null for the 26 open-weight parsers LlamaIndex ran on its own hardware; `leaderboard_cost_per_page_usd`\n  (the leaderboard's per-parser figure, converted from cents) is the fallback. Every other parser reports cost on\n  every page with output.",
-   "- Cost is null for the 26 open-weight parsers LlamaIndex ran on its own hardware, and for Google Cloud Document AI\n  (layout), whose results carry no cost; `leaderboard_cost_per_page_usd` (the leaderboard's per-parser figure,\n  converted from cents) is the fallback. Every other parser reports cost on every page with output."
-  ],
-  [
-   "`page_units` (divide by the page's `width`/`height`) for `llamaparse_agentic_plus`, `llamaparse_agentic`, `llamaparse_cost_effective`, `paddleocr_vl_1_6_pipeline`, `falconocr_pipeline`, and null for",
-   "`page_units` (divide by the page's `width`/`height`) for `llamaparse_agentic_plus`, `llamaparse_agentic`, `llamaparse_cost_effective`, `ocria_1`, `paddleocr_vl_1_6_pipeline`, `paddleocr_vl_1_8_pipeline`, `falconocr_pipeline`, and null for"
+   "ones, so for 8 parsers it differs from the published Overall by 0.005–0.007 points (the mean of the rounded dimensions\nmatches every row).\nThis follows upstream's re-score ([run-llama/ParseBench#389](https://github.com/run-llama/ParseBench/pull/389)): ground\ntruth v2.14 (`861fc05`) and scorer `bb8faf3` (ParseBench 2.3.0, Forms checkbox and table association fixes), with AWS\nTextract and Google Cloud Document AI (layout) added and the republished outputs of LlamaParse (Agentic) and (Cost\nEffective). The leaderboard still points LlamaParse (Agentic Plus), the Reducto rows and Tencent Hy4 Flash at pull\nrequests of the results repo (`refs/pr/27`, `refs/pr/21`); both are merged, and their merge commits (`7c39849`,\n`486ae68`), with identical files, are used here.\n",
+   "ones, so for one parser (Infinity-Parser2 Flash, 75.786 vs 75.78) it differs from the published Overall by more than rounding (the mean of the rounded dimensions\nmatches every row).\nThis follows upstream's re-score ([run-llama/ParseBench#398](https://github.com/run-llama/ParseBench/pull/398)): ground\ntruth v2.17 (`03aebcb`, corrected table and form labels) and scorer `d1bf266` (form checkboxes kept with their questions\nand rating columns). No parser was added and no output republished. The leaderboard still points LlamaParse (Agentic\nPlus), the Reducto rows and Tencent Hy4 Flash at pull requests of the results repo (`refs/pr/27`, `refs/pr/21`); both are\nmerged, and their merge commits (`7c39849`, `486ae68`), with identical files, are used here.\n"
   ]
  ]
 }
